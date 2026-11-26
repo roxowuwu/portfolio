@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anant Chauhan — Portfolio // Edition 2026</title>
+  <meta name="description" content="Editorial neo-brutalist portfolio of Anant Chauhan — B.Tech engineering student building local-first Linux automation systems, graph neural network security pipelines, and scalable AI/ML architectures." />
+
+  <!-- =========================================================
+       GOOGLE FONTS
+       - Playfair Display (700, 800, 900): Editorial display serifs
+       - JetBrains Mono (400, 500, 600): Technical metadata & labels
+       - Plus Jakarta Sans (400, 500, 600, 700): Clean body copy
+       ========================================================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- =========================================================
+       TAILWIND CSS CDN + EDITORIAL NEO-BRUTALIST DESIGN TOKENS
+       Self-contained configuration; zero build tools required.
+       ========================================================= -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8F3',       // Warm editorial canvas background
+            surface: '#F3EFE6',     // Subtle secondary card/table surface
+            forest: '#0F4C3A',      // Deep forest green ink, borders & shadows
+            forestDark: '#0A3528',  // Deep terminal panel surface
+            ink: '#1A3D32',         // High-legibility body ink
+            vermilion: '#E04F2F',   // Terracotta/vermilion accent
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'brutal-xs': '2px 2px 0px #0F4C3A',
+            'brutal-sm': '3px 3px 0px #0F4C3A',
+            'brutal-md': '4px 4px 0px #0F4C3A',
+            'brutal-lg': '6px 6px 0px #0F4C3A',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+
+<body id="top" class="bg-cream text-ink font-sans antialiased selection:bg-vermilion selection:text-white overflow-x-hidden">
+
+  <!-- =========================================================
+       1. STICKY TOP NAVIGATION BAR
+       Bold serif monogram on left; monospace links & vermilion CTA on right.
+       ========================================================= -->
+  <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-sm border-b-2 border-forest">
+    <div class="max-w-[1160px] mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <!-- Left: Editorial Monogram -->
+      <a
+        href="#top"
+        class="font-serif font-black text-3xl tracking-tight text-forest hover:text-vermilion transition-colors focus:outline-none focus:ring-2 focus:ring-vermilion focus:ring-offset-2 focus:ring-offset-cream rounded-sm"
+        aria-label="Anant Chauhan Home"
+      >
+        AC.
+      </a>
+
+      <!-- Right: Desktop Navigation Links + Primary Contact CTA -->
+      <nav class="hidden md:flex items-center gap-9" aria-label="Primary Navigation">
+        <a
+          href="#about"
+          class="font-mono text-xs font-medium uppercase tracking-[0.1em] text-forest hover:text-vermilion transition-colors py-1"
+        >
+          ABOUT
+        </a>
+        <a
+          href="#expertise"
+          class="font-mono text-xs font-medium uppercase tracking-[0.1em] text-forest hover:text-vermilion transition-colors py-1"
+        >
+          EXPERTISE
+        </a>
+        <a
+          href="#work"
+          class="font-mono text-xs font-medium uppercase tracking-[0.1em] text-forest hover:text-vermilion transition-colors py-1"
+        >
+          WORK
+        </a>
+        <a
+          href="#contact"
+          class="inline-flex items-center justify-center bg-vermilion text-white font-mono text-xs font-semibold uppercase tracking-[0.1em] px-5 py-2.5 border-2 border-forest shadow-brutal-md hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-xs active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all duration-150 rounded-sm"
+        >
+          CONTACT
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Toggle Button -->
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        class="md:hidden inline-flex items-center justify-center p-2.5 border-2 border-forest bg-white text-forest shadow-brutal-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all rounded-sm"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <!-- Hamburger SVG -->
+        <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="square" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <!-- Close SVG -->
+        <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="square" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden bg-cream border-t-2 border-forest px-5 py-5">
+      <nav class="flex flex-col gap-3" aria-label="Mobile Navigation">
+        <a href="#about" class="mobile-nav-link font-mono text-xs font-semibold uppercase tracking-[0.1em] text-forest hover:text-vermilion py-2.5 border-b border-forest/20">
+          01 // ABOUT
+        </a>
+        <a href="#expertise" class="mobile-nav-link font-mono text-xs font-semibold uppercase tracking-[0.1em] text-forest hover:text-vermilion py-2.5 border-b border-forest/20">
+          02 // EXPERTISE
+        </a>
+        <a href="#work" class="mobile-nav-link font-mono text-xs font-semibold uppercase tracking-[0.1em] text-forest hover:text-vermilion py-2.5 border-b border-forest/20">
+          03 // WORK
+        </a>
+        <a
+          href="#contact"
+          class="mobile-nav-link mt-2 inline-flex items-center justify-center bg-vermilion text-white font-mono text-xs font-semibold uppercase tracking-[0.1em] px-5 py-3 border-2 border-forest shadow-brutal-md text-center rounded-sm"
+        >
+          CONTACT
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-[1160px] mx-auto px-5 sm:px-8">
+
+    <!-- =========================================================
+         2. METADATA STRIP & HERO SECTION
+         Top 3-column metadata strip + 2-column display headline & portrait frame.
+         ========================================================= -->
+    <section class="pt-9 pb-20 sm:pt-12 sm:pb-28">
+      <!-- Top Horizontal Metadata Strip -->
+      <div class="border-y-2 border-forest py-3 mb-12 sm:mb-16 grid grid-cols-1 md:grid-cols-3 items-center gap-2 font-mono text-[11px] sm:text-xs uppercase tracking-[0.09em]">
+        <div class="font-medium text-forest md:text-left">
+          PORTFOLIO // EDITION 2026
+        </div>
+        <div class="font-medium text-forest md:text-center">
+          IIMT // AKTU, IN
+        </div>
+        <div class="inline-flex items-center md:justify-end gap-2 font-semibold text-vermilion">
+          <span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-vermilion opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-vermilion"></span>
+          </span>
+          <span>OPEN FOR AI/ML / SYSTEMS / CLOUD ROLES</span>
+        </div>
+      </div>
+
+      <!-- Two-Column Hero Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <!-- Left Column: Two-Line Serif Headline, Editorial Bio, Neo-Brutalist CTAs -->
+        <div class="lg:col-span-7">
+          <h1 class="font-serif font-black text-[3.75rem] sm:text-[5rem] lg:text-[5.75rem] leading-[0.94] tracking-[-0.025em]">
+            <span class="block text-forest">Anant</span>
+            <span class="block text-vermilion mt-1">Chauhan.</span>
+          </h1>
+
+          <p class="mt-7 sm:mt-8 max-w-[560px] font-sans text-base sm:text-[18px] leading-[1.7] text-ink font-medium">
+            B.Tech engineering student building local-first Linux automation systems, graph neural network security pipelines, and scalable AI/ML architectures.
+          </p>
+
+          <!-- Primary & Secondary CTA Buttons -->
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a
+              href="#work"
+              class="inline-flex items-center justify-center gap-2 bg-vermilion text-white font-mono text-xs font-semibold uppercase tracking-[0.1em] px-6 py-3.5 border-2 border-forest shadow-brutal-md hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-xs active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all duration-150 rounded-sm"
+            >
+              EXPLORE BUILDS <span aria-hidden="true">↓</span>
+            </a>
+            <a
+              href="#contact"
+              class="inline-flex items-center justify-center bg-cream text-forest font-mono text-xs font-semibold uppercase tracking-[0.1em] px-6 py-3.5 border-2 border-forest shadow-brutal-md hover:bg-surface hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-xs active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all duration-150 rounded-sm"
+            >
+              GET IN TOUCH
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Framed Editorial Portrait Box -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <!--
+            =========================================================
+            HOW TO PERMANENTLY SWAP IN YOUR OWN PORTRAIT PHOTO:
+            1. Save your portrait image as "photo.jpg" in the same folder
+               as this index.html file.
+            2. Delete or comment out the <svg id="portraitPlaceholder"> element below.
+            3. Uncomment the permanent <img> element right below it:
+               <img src="photo.jpg" alt="Anant Chauhan portrait" class="w-full h-full object-cover" />
+            =========================================================
+          -->
+          <div class="w-full max-w-[385px] bg-white p-3.5 border-2 border-forest shadow-brutal-lg rounded-sm relative group">
+            <div class="relative aspect-[4/4.35] w-full overflow-hidden border-2 border-forest bg-surface">
+
+              <!-- High-Craft Minimalist Geometric Editorial SVG Monogram Placeholder -->
+              <svg
+                id="portraitPlaceholder"
+                viewBox="0 0 400 435"
+                class="w-full h-full object-cover hidden"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="Minimalist editorial monogram placeholder for Anant Chauhan"
+              >
+                <!-- Warm paper backdrop -->
+                <rect width="400" height="435" fill="#F3EFE6" />
+
+                <!-- Architectural Swiss grid lines -->
+                <g stroke="#0F4C3A" stroke-opacity="0.14" stroke-width="1">
+                  <line x1="80" y1="0" x2="80" y2="435" />
+                  <line x1="160" y1="0" x2="160" y2="435" />
+                  <line x1="240" y1="0" x2="240" y2="435" />
+                  <line x1="320" y1="0" x2="320" y2="435" />
+                  <line x1="0" y1="87" x2="400" y2="87" />
+                  <line x1="0" y1="174" x2="400" y2="174" />
+                  <line x1="0" y1="261" x2="400" y2="261" />
+                  <line x1="0" y1="348" x2="400" y2="348" />
+                </g>
+
+                <!-- Top technical registration marks -->
+                <text x="20" y="30" fill="#0F4C3A" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2">PLATE 01 // MONOGRAM</text>
+                <text x="20" y="46" fill="#0F4C3A" fill-opacity="0.65" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="1">28.6692° N · 77.4538° E</text>
+
+                <!-- Geometric Offset Composition -->
+                <rect x="64" y="88" width="272" height="258" fill="#FAF8F3" stroke="#0F4C3A" stroke-width="2" />
+                <rect x="70" y="94" width="272" height="258" fill="none" stroke="#0F4C3A" stroke-width="1.5" stroke-dasharray="4 4" stroke-opacity="0.35" />
+
+                <!-- Vermilion editorial sun accent -->
+                <circle cx="294" cy="134" r="28" fill="#E04F2F" stroke="#0F4C3A" stroke-width="2" />
+
+                <!-- Abstract Geometric Arch & Node Graph Motif -->
+                <path d="M98 310 C98 220, 152 178, 200 178 C248 178, 302 220, 302 310" fill="none" stroke="#0F4C3A" stroke-width="1.5" stroke-opacity="0.25" />
+                <line x1="98" y1="310" x2="302" y2="310" stroke="#0F4C3A" stroke-width="1.5" stroke-opacity="0.3" />
+                <circle cx="98" cy="310" r="4" fill="#0F4C3A" />
+                <circle cx="302" cy="310" r="4" fill="#0F4C3A" />
+                <circle cx="200" cy="178" r="4" fill="#E04F2F" stroke="#0F4C3A" stroke-width="1.5" />
+
+                <!-- Bold Serif Monogram "AC." -->
+                <text
+                  x="200"
+                  y="260"
+                  text-anchor="middle"
+                  fill="#0F4C3A"
+                  font-family="Playfair Display, Georgia, serif"
+                  font-size="112"
+                  font-weight="900"
+                  letter-spacing="-4"
+                >
+                  AC<tspan fill="#E04F2F">.</tspan>
+                </text>
+
+                <!-- Bottom Caption Stamp -->
+                <rect x="20" y="382" width="174" height="30" fill="#FAF8F3" stroke="#0F4C3A" stroke-width="1.8" />
+                <text x="31" y="401" fill="#0F4C3A" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" letter-spacing="0.9">ANANT CHAUHAN // 2026</text>
+              </svg>
+
+              <!-- Live Preview Image Element (populated when using "Test Your Photo") -->
+              <img
+                id="portraitPreview"
+                src="photo.jpeg"
+                alt="Anant Chauhan portrait"
+                class="w-full h-full object-cover"
+                style="object-position: 50% 22%;"
+              /> 
+
+              <!-- Hover Overlay Controls for Instant Local Photo Testing -->
+              <div class="hidden absolute bottom-3 right-3 flex items-center gap-2 opacity-95 sm:opacity-0 sm:group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-200">
+                <button
+                  id="resetPhotoBtn"
+                  type="button"
+                  class="hidden bg-white text-forest font-mono text-[10px] font-semibold uppercase tracking-[0.08em] px-2.5 py-2 border-2 border-forest shadow-brutal-xs hover:bg-surface transition-colors rounded-sm"
+                  title="Restore geometric monogram placeholder"
+                >
+                  RESET
+                </button>
+                <label
+                  for="photoFileInput"
+                  class="cursor-pointer inline-flex items-center gap-1.5 bg-white text-forest font-mono text-[10px] font-semibold uppercase tracking-[0.08em] px-3 py-2 border-2 border-forest shadow-brutal-xs hover:bg-vermilion hover:text-white transition-colors rounded-sm"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="square" d="M4 16v3h16v-3M12 4v11m0-11l-4 4m4-4l4 4" />
+                  </svg>
+                  Test Your Photo
+                </label>
+                <input
+                  id="photoFileInput"
+                  type="file"
+                  accept="image/*"
+                  class="sr-only"
+                  aria-label="Select a local image to preview in the portrait frame"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. SECTION 01 // BACKGROUND & ETHOS
+         Two-column bio + neo-brutalist specification table.
+         ========================================================= -->
+    <section id="about" class="py-16 sm:py-24 scroll-mt-20">
+      <p class="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-vermilion mb-2.5">
+        01 // PROFILE
+      </p>
+      <h2 class="font-serif font-black text-4xl sm:text-[52px] leading-[1.08] tracking-[-0.02em] text-forest">
+        Background <span class="italic font-bold">&amp;</span> Ethos
+      </h2>
+      <div class="w-full h-[2px] bg-forest mt-5 mb-10 sm:mb-12"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Left Column: Lead Statement & Narrative -->
+        <div class="lg:col-span-6 space-y-5">
+          <p class="font-serif font-bold text-xl sm:text-[23px] leading-[1.4] text-forest">
+            I engineer reliable local-first Linux systems, graph-based detection models, and modular software pipelines.
+          </p>
+          <p class="font-sans text-[15.5px] leading-[1.78] text-ink">
+            I am pursuing my B.Tech in Computer Science &amp; Engineering at IIMT, affiliated with Dr. A.P.J. Abdul Kalam Technical University (AKTU). My engineering work spans Python, C++ and Data Structures &amp; Algorithms, Linux desktop automation, and cloud-ready AI architectures.
+          </p>
+          <p class="font-sans text-[15.5px] leading-[1.78] text-ink">
+            I build around a straightforward philosophy: reliability, clean modular architecture, and empirical rigor matter far more than hype. Whether designing deterministic rule-first desktop tooling or auditing train/test leakage across multi-seed GNN experiments, I care deeply about systems that behave predictably under real-world scrutiny.
+          </p>
+        </div>
+
+        <!-- Right Column: Neo-Brutalist Two-Column Specification Table -->
+        <div class="lg:col-span-6">
+          <div class="bg-surface border-2 border-forest shadow-brutal-lg rounded-sm overflow-hidden">
+            <table class="w-full border-collapse text-left">
+              <tbody class="divide-y-2 divide-forest">
+                <tr>
+                  <th scope="row" class="w-[36%] sm:w-[34%] px-4 sm:px-5 py-4 font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.08em] text-forest border-r-2 border-forest align-middle bg-white/60">
+                    NAME
+                  </th>
+                  <td class="px-4 sm:px-5 py-4 font-sans text-sm sm:text-[15px] font-semibold text-forest align-middle">
+                    Anant Chauhan
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" class="px-4 sm:px-5 py-4 font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.08em] text-forest border-r-2 border-forest align-middle bg-white/60">
+                    DEGREE
+                  </th>
+                  <td class="px-4 sm:px-5 py-4 font-sans text-sm sm:text-[15px] font-semibold text-forest align-middle">
+                    B.Tech (Computer Science &amp; Engineering)
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" class="px-4 sm:px-5 py-4 font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.08em] text-forest border-r-2 border-forest align-middle bg-white/60">
+                    INSTITUTION
+                  </th>
+                  <td class="px-4 sm:px-5 py-4 font-sans text-sm sm:text-[15px] font-semibold text-forest align-middle">
+                    IIMT (AKTU)
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" class="px-4 sm:px-5 py-4 font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.08em] text-forest border-r-2 border-forest align-middle bg-white/60">
+                    CORE STACK
+                  </th>
+                  <td class="px-4 sm:px-5 py-4 font-sans text-sm sm:text-[15px] font-semibold text-forest align-middle">
+                    Python, C++, Linux, SQLite
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" class="px-4 sm:px-5 py-4 font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.08em] text-forest border-r-2 border-forest align-middle bg-white/60">
+                    GITHUB
+                  </th>
+                  <td class="px-4 sm:px-5 py-4 font-mono text-xs sm:text-[13px] font-semibold align-middle">
+                    <a
+                      href="https://github.com/roxowuwu"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-vermilion hover:text-forest underline underline-offset-4 decoration-vermilion/70 hover:decoration-forest transition-colors"
+                    >
+                      github.com/roxowuwu ↗
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" class="px-4 sm:px-5 py-4 font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.08em] text-forest border-r-2 border-forest align-middle bg-white/60">
+                    TARGET ROLES
+                  </th>
+                  <td class="px-4 sm:px-5 py-4 font-sans text-sm sm:text-[15px] font-semibold text-forest align-middle">
+                    AI/ML / Systems / Cloud Engineer
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. SECTION 02 // CORE EXPERTISE
+         3-column grid of neo-brutalist cards with white header bars.
+         ========================================================= -->
+    <section id="expertise" class="py-16 sm:py-24 scroll-mt-20">
+      <p class="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-vermilion mb-2.5">
+        02 // CAPABILITIES
+      </p>
+      <h2 class="font-serif font-black text-4xl sm:text-[52px] leading-[1.08] tracking-[-0.02em] text-forest">
+        Core Expertise
+      </h2>
+      <div class="w-full h-[2px] bg-forest mt-5 mb-10 sm:mb-12"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <!-- Capability Card 1 -->
+        <article class="bg-surface border-2 border-forest shadow-brutal-md rounded-sm flex flex-col">
+          <div class="bg-white border-b-2 border-forest px-5 py-4">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.09em] text-vermilion mb-1">
+              DOMAIN 01
+            </p>
+            <h3 class="font-serif font-bold text-xl leading-snug text-forest">
+              Systems &amp; Linux Automation
+            </h3>
+          </div>
+          <ul class="p-5 sm:p-6 space-y-3 flex-1 font-sans text-[14.5px] font-medium text-ink">
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 bg-vermilion mt-2 shrink-0" aria-hidden="true"></span>
+              <span>Linux shell &amp; desktop automation</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 bg-vermilion mt-2 shrink-0" aria-hidden="true"></span>
+              <span>Modular pipeline architecture</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 bg-vermilion mt-2 shrink-0" aria-hidden="true"></span>
+              <span>YAML rule engines</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 bg-vermilion mt-2 shrink-0" aria-hidden="true"></span>
+              <span>SQLite persistence &amp; memory layers</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 bg-vermilion mt-2 shrink-0" aria-hidden="true"></span>
+              <span>Automated backups, Git &amp; CI/CD workflows</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Capability Card 2 -->
+        <article class="bg-surface border-2 border-forest shadow-brutal-md rounded-sm flex flex-col">
+          <div class="bg-white border-b-2 border-forest px-5 py-4">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.09em] text-vermilion mb-1">
+              DOMAIN 02
+            </p>
+            <h3 class="font-serif font-bold text-xl leading-snug text-forest">
+              AI, Machine Learning &amp; GNNs
+            </h3>
+          </div>
+          <ul class="p-5 sm:p-6 space-y-3 flex-1 font-sans text-[14.5px] font-medium text-ink">
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 bg-vermilion mt-2 shrink-0" aria-hidden="true"></span>
+              <span>PyTorch Geometric &amp; Graph Attention Networks (GAT)</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 bg-vermilion mt-2 shrink-0" aria-hidden="true"></span>
+              <span>Scikit-learn &amp; Jupyter Notebook workflows</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 bg-vermilion mt-2 shrink-0" aria-hidden="true"></span>
+              <span>Feature engineering &amp; class-weighted losses</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 bg-vermilion mt-2 shrink-0" aria-hidden="true"></span>
+              <span>Leak-free multi-seed evaluation &amp; ablation studies</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 bg-vermilion mt-2 shrink-0" aria-hidden="true"></span>
+              <span>Local-first LLM integration</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Capability Card 3 -->
+        <article class="bg-surface border-2 border-forest shadow-brutal-md rounded-sm flex flex-col">
+          <div class="bg-white border-b-2 border-forest px-5 py-4">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.09em] text-vermilion mb-1">
+              DOMAIN 03
+            </p>
+            <h3 class="font-serif font-bold text-xl leading-snug text-forest">
+              Core Engineering &amp; Cloud
+            </h3>
+          </div>
+          <ul class="p-5 sm:p-6 space-y-3 flex-1 font-sans text-[14.5px] font-medium text-ink">
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 bg-vermilion mt-2 shrink-0" aria-hidden="true"></span>
+              <span>Python systems development</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 bg-vermilion mt-2 shrink-0" aria-hidden="true"></span>
+              <span>C++ &amp; Data Structures &amp; Algorithms (DSA)</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 bg-vermilion mt-2 shrink-0" aria-hidden="true"></span>
+              <span>REST APIs &amp; external service integrations</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 bg-vermilion mt-2 shrink-0" aria-hidden="true"></span>
+              <span>AWS &amp; Cloud Solutions fundamentals</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 bg-vermilion mt-2 shrink-0" aria-hidden="true"></span>
+              <span>Figma UI prototyping &amp; LaTeX technical documentation</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. SECTION 03 // SYSTEMS & BUILDS
+         Two flagship engineering cards with interactive collapsible
+         architecture/metrics drawers, plus a full-width hackathon card.
+         ========================================================= -->
+    <section id="work" class="py-16 sm:py-24 scroll-mt-20">
+      <p class="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-vermilion mb-2.5">
+        03 // SELECTED WORK
+      </p>
+      <h2 class="font-serif font-black text-4xl sm:text-[52px] leading-[1.08] tracking-[-0.02em] text-forest">
+        Systems <span class="italic font-bold">&amp;</span> Builds
+      </h2>
+      <div class="w-full h-[2px] bg-forest mt-5 mb-10 sm:mb-12"></div>
+
+      <!-- Primary 2-Column Flagship Grid (items-start prevents sibling stretch on drawer open) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+
+        <!-- =======================================================
+             FLAGSHIP CARD 1: Bot.sh
+             ======================================================= -->
+        <article class="bg-surface border-2 border-forest shadow-brutal-lg rounded-sm flex flex-col">
+          <!-- Crisp White Header Block -->
+          <div class="bg-white border-b-2 border-forest p-6 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5 font-mono text-[11px] uppercase tracking-[0.08em]">
+              <span class="font-semibold text-forest">FILE // BOT_PROJECT/MAIN.PY</span>
+              <span class="font-semibold text-vermilion">[SYSTEMS // PYTHON &amp; LINUX]</span>
+            </div>
+            <h3 class="font-serif font-extrabold text-2xl sm:text-[26px] leading-[1.2] text-forest">
+              Bot.sh — Local-First Linux Desktop Assistant
+            </h3>
+          </div>
+
+          <!-- Warm Cream Card Body -->
+          <div class="p-6 sm:p-7 flex flex-col">
+            <p class="font-sans text-[14.5px] sm:text-[15px] leading-[1.72] text-ink mb-5">
+              A modular Linux desktop assistant built to automate common tasks, interact with installed applications, and deliver system-aware assistance through rules, intent recognition, dual-layer memory, and optional LLM reasoning—engineered around the principle that reliability is more important than intelligence.
+            </p>
+
+            <!-- Technical Highlights -->
+            <ul class="space-y-3 mb-6 text-[13.5px] sm:text-[14px] leading-[1.65] text-ink">
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-forest mt-2 shrink-0" aria-hidden="true"></span>
+                <span>
+                  <strong class="font-semibold text-forest">Pipeline-Based Execution:</strong> Routes commands through an Input Layer, YAML Fast Path Engine (<code class="font-mono text-[12px] bg-white px-1 py-0.5 border border-forest/30 rounded-sm">config/rules.yaml</code>), Intent Router, optional LLM Brain, Tool Executor, Feedback Layer, and Memory System—eliminating unnecessary model calls for known commands.
+                </span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-forest mt-2 shrink-0" aria-hidden="true"></span>
+                <span>
+                  <strong class="font-semibold text-forest">Modular Tooling &amp; System Scanner:</strong> Dedicated tool suites for Apps, Media, System settings, Web, Files, and Storage diagnostics, grounded by <code class="font-mono text-[12px] bg-white px-1 py-0.5 border border-forest/30 rounded-sm">system_scanner/scanner.py</code> (<code class="font-mono text-[12px] bg-white px-1 py-0.5 border border-forest/30 rounded-sm">system_snapshot.json</code>) and automatic rollback backups (<code class="font-mono text-[12px] bg-white px-1 py-0.5 border border-forest/30 rounded-sm">backup_manager.py</code>).
+                </span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-forest mt-2 shrink-0" aria-hidden="true"></span>
+                <span>
+                  <strong class="font-semibold text-forest">Dual-Layer Memory &amp; Local-First Design:</strong> Combines short-term multi-turn context with SQLite long-term memory (<code class="font-mono text-[12px] bg-white px-1 py-0.5 border border-forest/30 rounded-sm">long_term.db</code>) to track prior actions and learned preferences without cloud lock-in.
+                </span>
+              </li>
+            </ul>
+
+            <!-- Tech Stack Pills -->
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="font-mono text-[11px] font-medium uppercase tracking-[0.06em] bg-white text-forest border border-forest px-2.5 py-1 rounded-sm">Python</span>
+              <span class="font-mono text-[11px] font-medium uppercase tracking-[0.06em] bg-white text-forest border border-forest px-2.5 py-1 rounded-sm">Linux</span>
+              <span class="font-mono text-[11px] font-medium uppercase tracking-[0.06em] bg-white text-forest border border-forest px-2.5 py-1 rounded-sm">YAML Rules</span>
+              <span class="font-mono text-[11px] font-medium uppercase tracking-[0.06em] bg-white text-forest border border-forest px-2.5 py-1 rounded-sm">SQLite</span>
+              <span class="font-mono text-[11px] font-medium uppercase tracking-[0.06em] bg-white text-forest border border-forest px-2.5 py-1 rounded-sm">Optional LLM</span>
+            </div>
+
+            <!-- Interactive Toggle Button & GitHub Link -->
+            <div class="pt-4 border-t-2 border-forest/20 flex flex-wrap items-center justify-between gap-4">
+              <button
+                type="button"
+                class="drawer-toggle inline-flex items-center gap-2 bg-white text-forest font-mono text-[11px] font-semibold uppercase tracking-[0.08em] px-4 py-2.5 border-2 border-forest shadow-brutal-sm hover:bg-forest hover:text-cream hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-brutal-xs transition-all duration-150 rounded-sm"
+                data-target="botshDrawer"
+                aria-expanded="false"
+                aria-controls="botshDrawer"
+              >
+                <span class="toggle-label">VIEW PIPELINE &amp; DIRECTORY TREE</span>
+                <span class="toggle-icon inline-block transition-transform duration-200" aria-hidden="true">▾</span>
+              </button>
+
+              <a
+                href="https://github.com/roxowuwu"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-vermilion hover:text-forest underline underline-offset-4 decoration-vermilion/70 hover:decoration-forest transition-colors"
+              >
+                GITHUB <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <!-- Collapsible Dark-Green Terminal Architecture Drawer -->
+            <div
+              id="botshDrawer"
+              class="hidden mt-6 bg-forestDark text-cream border-2 border-forest rounded-sm p-5 space-y-5"
+            >
+              <!-- 8-Stage Execution Pipeline -->
+              <div>
+                <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-vermilion mb-3">
+                  // 8-STAGE EXECUTION PIPELINE
+                </p>
+                <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+                  <span class="bg-forest border border-cream/30 px-2.5 py-1 rounded-sm">1. User Input</span>
+                  <span class="text-vermilion font-bold">→</span>
+                  <span class="bg-forest border border-cream/30 px-2.5 py-1 rounded-sm">2. Input Layer</span>
+                  <span class="text-vermilion font-bold">→</span>
+                  <span class="bg-forest border border-cream/30 px-2.5 py-1 rounded-sm">3. Fast Path Engine</span>
+                  <span class="text-vermilion font-bold">→</span>
+                  <span class="bg-forest border border-cream/30 px-2.5 py-1 rounded-sm">4. Intent Router</span>
+                  <span class="text-vermilion font-bold">→</span>
+                  <span class="bg-vermilion/20 border border-vermilion px-2.5 py-1 rounded-sm text-cream">5. LLM Brain (if required)</span>
+                  <span class="text-vermilion font-bold">→</span>
+                  <span class="bg-forest border border-cream/30 px-2.5 py-1 rounded-sm">6. Tool Executor</span>
+                  <span class="text-vermilion font-bold">→</span>
+                  <span class="bg-forest border border-cream/30 px-2.5 py-1 rounded-sm">7. Feedback Layer</span>
+                  <span class="text-vermilion font-bold">→</span>
+                  <span class="bg-forest border border-cream/30 px-2.5 py-1 rounded-sm">8. Memory System</span>
+                </div>
+              </div>
+
+              <!-- Monospace Project Directory Tree -->
+              <div>
+                <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-vermilion mb-2.5">
+                  // PROJECT DIRECTORY TREE
+                </p>
+                <div class="bg-[#07261D] border border-cream/20 p-3.5 rounded-sm overflow-x-auto">
+                  <pre class="font-mono text-[11.5px] leading-[1.55] text-cream/90 whitespace-pre">bot_project/
+├── main.py
+├── config/          # user_prefs.yaml, rules.yaml, system_snapshot.json
+├── core/            # input_layer, fast_path, intent_router, llm_brain, feedback
+├── tools/           # app, media, system, web, file, storage tools
+├── memory/          # short_term.py, long_term.py, long_term.db
+├── system_scanner/  # scanner.py
+├── apis/            # spotify_api.py, weather_api.py
+└── backups/         # backup_manager.py</pre>
+                </div>
+              </div>
+
+              <!-- Implemented vs. Planned Status -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+                <div class="bg-forest/70 border border-cream/20 p-3.5 rounded-sm">
+                  <p class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.09em] text-emerald-300 mb-2">
+                    ✓ IMPLEMENTED
+                  </p>
+                  <p class="font-sans text-xs leading-relaxed text-cream/85">
+                    Modular architecture, YAML rule-based execution, intent routing, tool execution framework, short-term &amp; SQLite long-term memory, system scanning, file &amp; storage tools.
+                  </p>
+                </div>
+                <div class="bg-forest/70 border border-cream/20 p-3.5 rounded-sm">
+                  <p class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.09em] text-amber-300 mb-2">
+                    ◎ PLANNED ROADMAP
+                  </p>
+                  <p class="font-sans text-xs leading-relaxed text-cream/85">
+                    Voice input, wake-word activation, multi-step task execution, adaptive preference learning, deeper planning, and broader device discovery.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- =======================================================
+             FLAGSHIP CARD 2: Packet Witness
+             ======================================================= -->
+        <article class="bg-surface border-2 border-forest shadow-brutal-lg rounded-sm flex flex-col">
+          <!-- Crisp White Header Block -->
+          <div class="bg-white border-b-2 border-forest p-6 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5 font-mono text-[11px] uppercase tracking-[0.08em]">
+              <span class="font-semibold text-forest">FILE // PACKET_GRAPH.PT</span>
+              <span class="font-semibold text-vermilion">[B.TECH MAJOR // PYTORCH GEOMETRIC]</span>
+            </div>
+            <h3 class="font-serif font-extrabold text-2xl sm:text-[26px] leading-[1.2] text-forest">
+              Packet Witness — Packet-Level GNN Network Forensics
+            </h3>
+          </div>
+
+          <!-- Warm Cream Card Body -->
+          <div class="p-6 sm:p-7 flex flex-col">
+            <p class="font-sans text-[14.5px] sm:text-[15px] leading-[1.72] text-ink mb-5">
+              A B.Tech major project applying Graph Attention Networks (GATs) to packet-level network intrusion detection, benchmarking packet-level versus flow-level graph representations with a roadmap toward forensically-validated counterfactual explanations.
+            </p>
+
+            <!-- Technical Highlights -->
+            <ul class="space-y-3 mb-6 text-[13.5px] sm:text-[14px] leading-[1.65] text-ink">
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-forest mt-2 shrink-0" aria-hidden="true"></span>
+                <span>
+                  <strong class="font-semibold text-forest">Packet-Level Graph Construction:</strong> Encodes raw traffic captures into a PyTorch Geometric graph of 17,540 packet nodes, 34,902 bidirectional per-flow edges across 89 flows, and 8 engineered features classifying <code class="font-mono text-[12px] bg-white px-1 py-0.5 border border-forest/30 rounded-sm">BENIGN</code>, <code class="font-mono text-[12px] bg-white px-1 py-0.5 border border-forest/30 rounded-sm">MQTT_FLOOD</code>, and <code class="font-mono text-[12px] bg-white px-1 py-0.5 border border-forest/30 rounded-sm">QUIC_FLOOD</code> traffic.
+                </span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-forest mt-2 shrink-0" aria-hidden="true"></span>
+                <span>
+                  <strong class="font-semibold text-forest">Leakage-Free Multi-Seed Evaluation:</strong> Corrected naive random packet splits using a flow-grouped 70/15/15 split, class-weighted cross-entropy loss, and log-scaled per-flow inter-arrival times—reaching <strong class="font-semibold text-forest">95.96 ± 7.65% accuracy</strong> and <strong class="font-semibold text-forest">81.59 ± 18.02% macro-F1</strong> over 5 seeds (<code class="font-mono text-[12px] bg-white px-1 py-0.5 border border-forest/30 rounded-sm">BENIGN</code> F1 lifted from <code class="font-mono text-[12px] bg-white px-1 py-0.5 border border-forest/30 rounded-sm">0.00%</code> to <code class="font-mono text-[12px] bg-white px-1 py-0.5 border border-forest/30 rounded-sm">78.05%</code>).
+                </span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-forest mt-2 shrink-0" aria-hidden="true"></span>
+                <span>
+                  <strong class="font-semibold text-forest">Ablation &amp; Cross-Paradigm Benchmarks:</strong> Proved split leakage inflated naive macro-F1 by 22.7 points and isolated inter-arrival time as the highest-impact feature (−12.80 macro-F1 when ablated), alongside 29-class CIC-IoT-2023 flow GAT, Random Forest, and windowed-flow GAT (<code class="font-mono text-[12px] bg-white px-1 py-0.5 border border-forest/30 rounded-sm">98.13%</code> macro-F1) comparisons.
+                </span>
+              </li>
+            </ul>
+
+            <!-- Tech Stack Pills -->
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="font-mono text-[11px] font-medium uppercase tracking-[0.06em] bg-white text-forest border border-forest px-2.5 py-1 rounded-sm">PyTorch Geometric</span>
+              <span class="font-mono text-[11px] font-medium uppercase tracking-[0.06em] bg-white text-forest border border-forest px-2.5 py-1 rounded-sm">GAT</span>
+              <span class="font-mono text-[11px] font-medium uppercase tracking-[0.06em] bg-white text-forest border border-forest px-2.5 py-1 rounded-sm">Network Forensics</span>
+              <span class="font-mono text-[11px] font-medium uppercase tracking-[0.06em] bg-white text-forest border border-forest px-2.5 py-1 rounded-sm">Scikit-learn</span>
+              <span class="font-mono text-[11px] font-medium uppercase tracking-[0.06em] bg-white text-forest border border-forest px-2.5 py-1 rounded-sm">5-Seed Ablation</span>
+            </div>
+
+            <!-- Interactive Toggle Button & GitHub Link -->
+            <div class="pt-4 border-t-2 border-forest/20 flex flex-wrap items-center justify-between gap-4">
+              <button
+                type="button"
+                class="drawer-toggle inline-flex items-center gap-2 bg-white text-forest font-mono text-[11px] font-semibold uppercase tracking-[0.08em] px-4 py-2.5 border-2 border-forest shadow-brutal-sm hover:bg-forest hover:text-cream hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-brutal-xs transition-all duration-150 rounded-sm"
+                data-target="packetWitnessDrawer"
+                aria-expanded="false"
+                aria-controls="packetWitnessDrawer"
+              >
+                <span class="toggle-label">VIEW EXPERIMENT METRICS &amp; ABLATION</span>
+                <span class="toggle-icon inline-block transition-transform duration-200" aria-hidden="true">▾</span>
+              </button>
+
+              <a
+                href="https://github.com/roxowuwu"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-vermilion hover:text-forest underline underline-offset-4 decoration-vermilion/70 hover:decoration-forest transition-colors"
+              >
+                GITHUB <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <!-- Collapsible Neo-Brutalist Metrics & Ablation Drawer -->
+            <div
+              id="packetWitnessDrawer"
+              class="hidden mt-6 bg-white border-2 border-forest rounded-sm p-5 space-y-5 shadow-brutal-sm"
+            >
+              <!-- Key Stat Badges -->
+              <div>
+                <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-vermilion mb-3">
+                  // EXPERIMENT D — FULL MODEL SNAPSHOT (5 SEEDS)
+                </p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <div class="bg-surface border border-forest p-3 rounded-sm">
+                    <div class="font-serif font-black text-xl text-forest leading-none">17,540</div>
+                    <div class="font-mono text-[10px] uppercase tracking-[0.06em] text-ink/80 mt-1.5">Packet Nodes</div>
+                  </div>
+                  <div class="bg-surface border border-forest p-3 rounded-sm">
+                    <div class="font-serif font-black text-xl text-forest leading-none">34,902</div>
+                    <div class="font-mono text-[10px] uppercase tracking-[0.06em] text-ink/80 mt-1.5">Directed Edges</div>
+                  </div>
+                  <div class="bg-surface border border-forest p-3 rounded-sm">
+                    <div class="font-serif font-black text-xl text-forest leading-none">95.96%</div>
+                    <div class="font-mono text-[10px] uppercase tracking-[0.06em] text-ink/80 mt-1.5">Mean Acc</div>
+                  </div>
+                  <div class="bg-forest text-cream border border-forest p-3 rounded-sm">
+                    <div class="font-serif font-black text-xl text-cream leading-none">81.59%</div>
+                    <div class="font-mono text-[10px] uppercase tracking-[0.06em] text-cream/85 mt-1.5">Mean Macro-F1</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Compact 5-Seed Ablation Study Table -->
+              <div>
+                <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-vermilion mb-2.5">
+                  // 5-SEED ABLATION STUDY (MEAN MACRO-F1 &amp; BENIGN F1)
+                </p>
+                <div class="overflow-x-auto border border-forest rounded-sm">
+                  <table class="w-full text-left border-collapse font-mono text-[11px]">
+                    <thead>
+                      <tr class="bg-forest text-cream uppercase tracking-[0.06em]">
+                        <th class="px-3 py-2 font-semibold border-r border-cream/20">Config</th>
+                        <th class="px-3 py-2 font-semibold border-r border-cream/20 text-right">Macro-F1</th>
+                        <th class="px-3 py-2 font-semibold text-right">Benign F1</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-forest/25 bg-cream">
+                      <tr class="text-ink/75">
+                        <td class="px-3 py-2 border-r border-forest/20">A0 · Random Split (Leaky)</td>
+                        <td class="px-3 py-2 border-r border-forest/20 text-right">99.13%</td>
+                        <td class="px-3 py-2 text-right">97.83%</td>
+                      </tr>
+                      <tr>
+                        <td class="px-3 py-2 border-r border-forest/20">A1 · + Flow-Grouped Split</td>
+                        <td class="px-3 py-2 border-r border-forest/20 text-right">76.43%</td>
+                        <td class="px-3 py-2 text-right">63.96%</td>
+                      </tr>
+                      <tr>
+                        <td class="px-3 py-2 border-r border-forest/20">A2 · + Weighted Loss</td>
+                        <td class="px-3 py-2 border-r border-forest/20 text-right">78.18%</td>
+                        <td class="px-3 py-2 text-right">68.60%</td>
+                      </tr>
+                      <tr class="bg-surface font-semibold text-forest">
+                        <td class="px-3 py-2 border-r border-forest/20">A3 · Full (+ Per-Flow IAT)</td>
+                        <td class="px-3 py-2 border-r border-forest/20 text-right text-vermilion">81.59%</td>
+                        <td class="px-3 py-2 text-right text-vermilion">78.05%</td>
+                      </tr>
+                      <tr>
+                        <td class="px-3 py-2 border-r border-forest/20">A4 · Full − Weighted Loss</td>
+                        <td class="px-3 py-2 border-r border-forest/20 text-right">77.90%</td>
+                        <td class="px-3 py-2 text-right">67.67%</td>
+                      </tr>
+                      <tr>
+                        <td class="px-3 py-2 border-r border-forest/20">A5 · Full − IAT Feature</td>
+                        <td class="px-3 py-2 border-r border-forest/20 text-right">68.78%</td>
+                        <td class="px-3 py-2 text-right">47.56%</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Next Steps Roadmap Note -->
+              <div class="bg-surface border-l-4 border-vermilion px-3.5 py-3">
+                <p class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-forest mb-1">
+                  NEXT STEPS // RESEARCH ROADMAP
+                </p>
+                <p class="font-sans text-xs leading-relaxed text-ink">
+                  Expanding attack flow counts (CIC-IoT-2023 / CIC-DDoS-2019), adding blocked time-based leakage-free splits alongside flow-grouped splits, re-evaluating windowed-flow GAT under 5-seed protocols, and implementing the forensically-validated counterfactual explanation module.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- =========================================================
+           SECONDARY FULL-WIDTH CARD: Hack with Uttar Pradesh
+           ========================================================= -->
+      <article class="mt-8 bg-surface border-2 border-forest shadow-brutal-md rounded-sm overflow-hidden">
+        <!-- White Header Bar -->
+        <div class="bg-white border-b-2 border-forest px-6 sm:px-7 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-1 mb-1.5 font-mono text-[11px] uppercase tracking-[0.08em]">
+              <span class="font-semibold text-forest">FILE // HACKATHON/PROTOTYPE.FIG</span>
+              <span class="font-semibold text-vermilion">[HACKATHON // 36 HOURS]</span>
+            </div>
+            <h3 class="font-serif font-extrabold text-xl sm:text-2xl text-forest">
+              Hack with Uttar Pradesh — 36-Hour Rapid Prototype
+            </h3>
+          </div>
+          <a
+            href="https://github.com/roxowuwu"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="shrink-0 inline-flex items-center gap-1 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-vermilion hover:text-forest underline underline-offset-4 decoration-vermilion/70 hover:decoration-forest transition-colors"
+          >
+            VIEW REPO <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <!-- Body -->
+        <div class="p-6 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <p class="lg:col-span-5 font-sans text-[14.5px] sm:text-[15px] leading-[1.72] text-ink">
+            A collaborative 36-hour sprint build translating real-world problem discovery and structured Figma UI/UX architecture into a working, demo-ready software prototype under tight delivery deadlines.
+          </p>
+          <ul class="lg:col-span-7 space-y-2.5 text-[13.5px] sm:text-[14px] leading-[1.65] text-ink">
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-vermilion mt-2 shrink-0" aria-hidden="true"></span>
+              <span>
+                <strong class="font-semibold text-forest">Figma UI/UX Architecture:</strong> Designed interactive wireframes, clear user journeys, and modular screen flows early in the sprint to keep frontend and backend teammates tightly aligned.
+              </span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-vermilion mt-2 shrink-0" aria-hidden="true"></span>
+              <span>
+                <strong class="font-semibold text-forest">Full-Cycle 36-Hour Delivery:</strong> Owned iterative prototyping, integration debugging, and final presentation packaging from initial concept through live judge demonstration.
+              </span>
+            </li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- =========================================================
+         6. SECTION 04 // INITIATE CONTACT
+         2-column editorial dispatch section with one-click email copy & form.
+         ========================================================= -->
+    <section id="contact" class="py-16 sm:py-24 scroll-mt-20">
+      <p class="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-vermilion mb-2.5">
+        04 // DISPATCH
+      </p>
+      <h2 class="font-serif font-black text-4xl sm:text-[52px] leading-[1.08] tracking-[-0.02em] text-forest">
+        Initiate Contact
+      </h2>
+      <div class="w-full h-[2px] bg-forest mt-5 mb-10 sm:mb-12"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Left Column: Direct Channels -->
+        <div class="lg:col-span-5">
+          <h3 class="font-serif font-extrabold text-2xl sm:text-[30px] leading-[1.2] text-forest mb-4">
+            Available for AI/ML, Systems <span class="italic font-bold">&amp;</span> Cloud roles.
+          </h3>
+          <p class="font-sans text-[15px] leading-[1.72] text-ink mb-8">
+            Looking for an engineer who builds local-first Linux automation, empirically grounded ML/GNN pipelines, and clean modular software? Reach out directly.
+          </p>
+
+          <!-- Monospace Key-Value Contact Rows -->
+          <div class="space-y-4 font-mono text-xs sm:text-[13px] tracking-[0.03em]">
+            <!-- Direct Email + One-Click Copy Button -->
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-semibold text-forest uppercase">DIRECT EMAIL:</span>
+              <a
+                href="mailto:chauhananant899@gmail.com"
+                class="text-ink hover:text-vermilion underline underline-offset-4 decoration-forest/40 hover:decoration-vermilion transition-colors break-all"
+              >
+                chauhananant899@gmail.com
+              </a>
+              <button
+                id="copyEmailBtn"
+                type="button"
+                data-email="chauhananant899@gmail.com"
+                class="inline-flex items-center px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] bg-white text-forest border-2 border-forest shadow-brutal-xs hover:bg-forest hover:text-cream active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all rounded-sm"
+                aria-label="Copy email address chauhananant899@gmail.com"
+              >
+                COPY
+              </button>
+            </div>
+
+            <!-- Institution -->
+            <div class="flex flex-wrap items-baseline gap-2">
+              <span class="font-semibold text-forest uppercase">INSTITUTION:</span>
+              <span class="text-ink">IIMT (AKTU) — B.Tech</span>
+            </div>
+
+            <!-- GitHub -->
+            <div class="flex flex-wrap items-baseline gap-2">
+              <span class="font-semibold text-forest uppercase">GITHUB:</span>
+              <a
+                href="https://github.com/roxowuwu"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-vermilion hover:text-forest underline underline-offset-4 decoration-vermilion/70 hover:decoration-forest transition-colors"
+              >
+                github.com/roxowuwu ↗
+              </a>
+            </div>
+
+            <!-- LinkedIn (NOTE: Verify and replace "anant-chauhan" with your exact LinkedIn profile handle) -->
+            <div class="flex flex-wrap items-baseline gap-2">
+              <span class="font-semibold text-forest uppercase">LINKEDIN:</span>
+              <a
+                href="https://www.linkedin.com/in/roxo-wuwu/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-vermilion hover:text-forest underline underline-offset-4 decoration-vermilion/70 hover:decoration-forest transition-colors"
+              >
+                www.linkedin.com/in/roxo-wuwu↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Neo-Brutalist Contact Form Box -->
+        <div class="lg:col-span-7">
+          <div class="bg-surface border-2 border-forest shadow-brutal-lg p-6 sm:p-8 rounded-sm">
+            <!--
+              =========================================================
+              HOW TO CONNECT THIS FORM TO RECEIVE REAL EMAILS (FREE):
+              1. Sign up at https://formspree.io and create a new form.
+              2. Copy your endpoint URL (e.g. https://formspree.io/f/xabcdefg).
+              3. Replace action="#" below with action="https://formspree.io/f/YOUR_FORM_ID".
+              The JavaScript handler below automatically detects Formspree URLs
+              and sends live AJAX POST requests without reloading the page.
+              =========================================================
+            -->
+            <form id="contactForm" action="#" method="POST" class="space-y-5" novalidate>
+              <!-- Name Field -->
+              <div>
+                <label for="senderName" class="block font-mono text-[11px] font-semibold uppercase tracking-[0.09em] text-forest mb-2">
+                  YOUR NAME
+                </label>
+                <input
+                  id="senderName"
+                  name="name"
+                  type="text"
+                  required
+                  placeholder="e.g. Rohan Sharma"
+                  class="w-full bg-white text-ink placeholder:text-ink/45 font-sans text-sm px-4 py-3 border-2 border-forest focus:outline-none focus:ring-2 focus:ring-vermilion focus:border-forest transition-shadow rounded-sm"
+                />
+              </div>
+
+              <!-- Email Field -->
+              <div>
+                <label for="senderEmail" class="block font-mono text-[11px] font-semibold uppercase tracking-[0.09em] text-forest mb-2">
+                  EMAIL ADDRESS
+                </label>
+                <input
+                  id="senderEmail"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="name@company.com"
+                  class="w-full bg-white text-ink placeholder:text-ink/45 font-sans text-sm px-4 py-3 border-2 border-forest focus:outline-none focus:ring-2 focus:ring-vermilion focus:border-forest transition-shadow rounded-sm"
+                />
+              </div>
+
+              <!-- Role / Inquiry Details Field -->
+              <div>
+                <label for="senderMessage" class="block font-mono text-[11px] font-semibold uppercase tracking-[0.09em] text-forest mb-2">
+                  ROLE / INQUIRY DETAILS
+                </label>
+                <textarea
+                  id="senderMessage"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Tell me about the AI/ML, Systems, or Cloud role or project..."
+                  class="w-full bg-white text-ink placeholder:text-ink/45 font-sans text-sm px-4 py-3 border-2 border-forest focus:outline-none focus:ring-2 focus:ring-vermilion focus:border-forest transition-shadow resize-y rounded-sm"
+                ></textarea>
+              </div>
+
+              <!-- Inline Validation & Confirmation Banner -->
+              <div
+                id="formStatusBanner"
+                class="hidden px-4 py-3 border-2 border-forest font-mono text-xs leading-relaxed tracking-[0.03em] rounded-sm"
+                role="status"
+                aria-live="polite"
+              ></div>
+
+              <!-- Vermilion Submit Button -->
+              <button
+                id="submitBtn"
+                type="submit"
+                class="w-full inline-flex items-center justify-center gap-2 bg-vermilion text-white font-mono text-xs font-semibold uppercase tracking-[0.1em] px-6 py-4 border-2 border-forest shadow-brutal-md hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-xs active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all duration-150 rounded-sm"
+              >
+                SEND DISPATCH <span aria-hidden="true">→</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       7. MINIMAL EDITORIAL FOOTER
+       ========================================================= -->
+  <footer class="border-t-2 border-forest mt-8">
+    <div class="max-w-[1160px] mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] sm:text-xs font-medium uppercase tracking-[0.09em] text-forest">
+      <p>© 2026 ANANT CHAUHAN // BUILT WITH CLEAN HTML &amp; CSS</p>
+      <a
+        href="#top"
+        class="inline-flex items-center gap-1 hover:text-vermilion transition-colors py-1"
+      >
+        BACK TO TOP <span aria-hidden="true">↑</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Floating Editorial Toast Notification (zero browser alert() usage) -->
+  <div
+    id="toastContainer"
+    class="fixed bottom-5 right-5 z-50 hidden max-w-xs sm:max-w-sm bg-forest text-cream border-2 border-forest shadow-brutal-md px-4 py-3 font-mono text-xs tracking-[0.04em] rounded-sm"
+    role="status"
+    aria-live="polite"
+  >
+    <div class="flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full bg-vermilion shrink-0" aria-hidden="true"></span>
+      <span id="toastMessage">Status notification</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VANILLA JAVASCRIPT INTERACTIVITY
+       1. Mobile navigation drawer toggle
+       2. Local photo preview inside portrait frame (FileReader)
+       3. Collapsible architecture & experiment-metrics drawers
+       4. One-click email copy with visual feedback (execCommand)
+       5. Contact form validation, confirmation banner & Formspree support
+       ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Utility: Display floating editorial toast message
+      let toastTimer = null;
+      function showToast(message) {
+        try {
+          const toastEl = document.getElementById('toastContainer');
+          const toastMsgEl = document.getElementById('toastMessage');
+          if (!toastEl || !toastMsgEl) return;
+
+          toastMsgEl.textContent = message;
+          toastEl.classList.remove('hidden');
+
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toastEl.classList.add('hidden');
+          }, 3500);
+        } catch (err) {
+          console.error('Toast display failed:', err);
+        }
+      }
+
+      // 1. Mobile Menu Toggle
+      try {
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIconOpen = document.getElementById('menuIconOpen');
+        const menuIconClose = document.getElementById('menuIconClose');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function setMobileMenu(isOpen) {
+          if (!mobileMenu || !mobileMenuBtn) return;
+          mobileMenu.classList.toggle('hidden', !isOpen);
+          if (menuIconOpen) menuIconOpen.classList.toggle('hidden', isOpen);
+          if (menuIconClose) menuIconClose.classList.toggle('hidden', !isOpen);
+          mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        }
+
+        if (mobileMenuBtn && mobileMenu) {
+          mobileMenuBtn.addEventListener('click', function () {
+            setMobileMenu(mobileMenu.classList.contains('hidden'));
+          });
+
+          mobileLinks.forEach(function (link) {
+            link.addEventListener('click', function () {
+              setMobileMenu(false);
+            });
+          });
+        }
+      } catch (err) {
+        console.error('Mobile navigation setup failed:', err);
+      }
+
+      // 2. Interactive "Test Your Photo" Portrait Preview via FileReader
+      try {
+        const photoFileInput = document.getElementById('photoFileInput');
+        const portraitPreview = document.getElementById('portraitPreview');
+        const portraitPlaceholder = document.getElementById('portraitPlaceholder');
+        const resetPhotoBtn = document.getElementById('resetPhotoBtn');
+
+        if (photoFileInput && portraitPreview && portraitPlaceholder && resetPhotoBtn) {
+          photoFileInput.addEventListener('change', function (event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+              showToast('Please select a valid image file (JPG, PNG, or WebP).');
+              return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function (loadEvent) {
+              portraitPreview.src = loadEvent.target.result;
+              portraitPreview.classList.remove('hidden');
+              portraitPlaceholder.classList.add('hidden');
+              resetPhotoBtn.classList.remove('hidden');
+              showToast('Portrait loaded! Save as photo.jpg to make it permanent.');
+            };
+            reader.onerror = function () {
+              showToast('Unable to read image file. Try another portrait.');
+            };
+            reader.readAsDataURL(file);
+          });
+
+          resetPhotoBtn.addEventListener('click', function () {
+            portraitPreview.src = '';
+            portraitPreview.classList.add('hidden');
+            portraitPlaceholder.classList.remove('hidden');
+            resetPhotoBtn.classList.add('hidden');
+            photoFileInput.value = '';
+            showToast('Monogram placeholder restored.');
+          });
+        }
+      } catch (err) {
+        console.error('Portrait preview setup failed:', err);
+      }
+
+      // 3. Collapsible Architecture & Experiment-Metrics Drawers
+      try {
+        const drawerButtons = document.querySelectorAll('.drawer-toggle');
+        drawerButtons.forEach(function (btn) {
+          const defaultLabel = btn.querySelector('.toggle-label')
+            ? btn.querySelector('.toggle-label').textContent
+            : '';
+
+          btn.addEventListener('click', function () {
+            const targetId = btn.getAttribute('data-target');
+            const panel = targetId ? document.getElementById(targetId) : null;
+            if (!panel) return;
+
+            const isExpanding = panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', !isExpanding);
+            btn.setAttribute('aria-expanded', String(isExpanding));
+
+            const labelEl = btn.querySelector('.toggle-label');
+            const iconEl = btn.querySelector('.toggle-icon');
+
+            if (labelEl) {
+              labelEl.textContent = isExpanding
+                ? defaultLabel.replace('VIEW', 'HIDE')
+                : defaultLabel;
+            }
+            if (iconEl) {
+              iconEl.style.transform = isExpanding ? 'rotate(180deg)' : 'rotate(0deg)';
+            }
+          });
+        });
+      } catch (err) {
+        console.error('Drawer toggle setup failed:', err);
+      }
+
+      // 4. One-Click Email Copy Button (execCommand for iframe compatibility)
+      try {
+        const copyEmailBtn = document.getElementById('copyEmailBtn');
+        if (copyEmailBtn) {
+          copyEmailBtn.addEventListener('click', function () {
+            const email = copyEmailBtn.getAttribute('data-email') || 'chauhananant899@gmail.com';
+            const tempArea = document.createElement('textarea');
+            tempArea.value = email;
+            tempArea.setAttribute('readonly', '');
+            tempArea.style.position = 'fixed';
+            tempArea.style.opacity = '0';
+            document.body.appendChild(tempArea);
+            tempArea.select();
+
+            let copied = false;
+            try {
+              copied = document.execCommand('copy');
+            } catch (copyErr) {
+              copied = false;
+            }
+            document.body.removeChild(tempArea);
+
+            if (copied) {
+              const originalText = copyEmailBtn.textContent;
+              copyEmailBtn.textContent = 'COPIED ✓';
+              copyEmailBtn.classList.add('bg-forest', 'text-cream');
+              showToast('Email copied: ' + email);
+              setTimeout(function () {
+                copyEmailBtn.textContent = originalText;
+                copyEmailBtn.classList.remove('bg-forest', 'text-cream');
+              }, 2200);
+            } else {
+              showToast('Copy manually: ' + email);
+            }
+          });
+        }
+      } catch (err) {
+        console.error('Clipboard copy setup failed:', err);
+      }
+
+      // 5. Contact Form Validation, Instant Confirmation & Optional Formspree Support
+      try {
+        const contactForm = document.getElementById('contactForm');
+        const formStatusBanner = document.getElementById('formStatusBanner');
+        const submitBtn = document.getElementById('submitBtn');
+
+        function setFormBanner(message, isError) {
+          if (!formStatusBanner) return;
+          formStatusBanner.textContent = message;
+          formStatusBanner.classList.remove('hidden', 'bg-white', 'bg-forest', 'text-vermilion', 'text-cream');
+          if (isError) {
+            formStatusBanner.classList.add('bg-white', 'text-vermilion');
+          } else {
+            formStatusBanner.classList.add('bg-forest', 'text-cream');
+          }
+        }
+
+        if (contactForm && submitBtn) {
+          contactForm.addEventListener('submit', async function (event) {
+            event.preventDefault();
+
+            const nameVal = document.getElementById('senderName').value.trim();
+            const emailVal = document.getElementById('senderEmail').value.trim();
+            const msgVal = document.getElementById('senderMessage').value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!nameVal || !emailVal || !msgVal) {
+              setFormBanner('ERR // Please fill in your name, email address, and inquiry details.', true);
+              return;
+            }
+            if (!emailRegex.test(emailVal)) {
+              setFormBanner('ERR // Please enter a valid email address.', true);
+              return;
+            }
+
+            const actionUrl = contactForm.getAttribute('action') || '#';
+            const originalHTML = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'DISPATCHING...';
+
+            if (actionUrl.includes('formspree.io')) {
+              try {
+                const response = await fetch(actionUrl, {
+                  method: 'POST',
+                  body: new FormData(contactForm),
+                  headers: { Accept: 'application/json' },
+                });
+
+                if (response.ok) {
+                  setFormBanner('DISPATCH SENT // Thank you, ' + nameVal + '. Your message has been delivered.', false);
+                  showToast('Dispatch delivered successfully.');
+                  contactForm.reset();
+                } else {
+                  setFormBanner('ERR // Delivery failed via form service. Please email directly.', true);
+                }
+              } catch (networkErr) {
+                setFormBanner('ERR // Network error. Please reach out directly via email.', true);
+              } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalHTML;
+              }
+            } else {
+              // Preview Mode confirmation until Formspree URL is configured
+              setTimeout(function () {
+                setFormBanner(
+                  'DISPATCH RECEIVED // Thank you, ' + nameVal + '! (Add your Formspree endpoint in <form action="..."> to forward submissions to your inbox.)',
+                  false
+                );
+                showToast('Dispatch logged in preview mode.');
+                contactForm.reset();
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalHTML;
+              }, 300);
+            }
+          });
+        }
+      } catch (err) {
+        console.error('Contact form handler failed:', err);
+      }
+    })();
+  </script>
+</body>
+</html>
